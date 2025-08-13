@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bug Report Submission</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Bug Report</h1>
+    <p class="helper">All fields are required.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" novalidate>
+      <div class="field">
+        <label>Name</label>
+        <input name="name" value="{{ request.form.get('name','') }}" />
+        {% for err in form.name.errors %}
+          <div class="error">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input name="email" value="{{ request.form.get('email','') }}" />
+        {% for err in form.email.errors %}
+          <div class="error">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="field">
+        <label>Bug Description</label>
+        <textarea name="description">{{ request.form.get('description','') }}</textarea>
+        {% for err in form.description.errors %}
+          <div class="error">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="field">
+        <label>Severity</label>
+        {% for value, label in form.severity.choices %}
+          <label>
+            <input type="radio" name="severity" value="{{ value }}"
+              {% if request.form.get('severity') == value %}checked{% endif %}>
+            {{ label }}
+          </label>
+        {% endfor %}
+        {% for err in form.severity.errors %}
+          <div class="error">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Submit Bug</button>
+        <button class="btn btn-secondary" type="reset">Reset</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
